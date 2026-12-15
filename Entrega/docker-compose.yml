@@ -1,0 +1,28 @@
+name: comedor_uv_entrega
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: comedor_uv_entrega_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: comedor_uv
+      POSTGRES_USER: comedor_user
+      POSTGRES_PASSWORD: comedor_pass
+      TZ: America/Mexico_City
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_comedor_entrega:/var/lib/postgresql/data
+      - ./db/01_esquema.sql:/docker-entrypoint-initdb.d/01_esquema.sql:ro
+      - ./db/02_datos_prueba.sql:/docker-entrypoint-initdb.d/02_datos_prueba.sql:ro
+      - ./db/04_funciones.sql:/docker-entrypoint-initdb.d/04_funciones.sql:ro
+      - ./db/05_procedimientos.sql:/docker-entrypoint-initdb.d/05_procedimientos.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U comedor_user -d comedor_uv"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata_comedor_entrega:

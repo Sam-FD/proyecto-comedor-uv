@@ -1,6 +1,8 @@
 # Dependencias y artefactos generados en frontend
 frontend/node_modules/
 frontend/dist/
+Entrega/frontend/node_modules/
+Entrega/frontend/dist/
 
 # Compilados y cachés locales de Android / Gradle
 frontend/android/.gradle/
@@ -12,6 +14,7 @@ frontend/android/.idea/
 
 # Compilados de backend Maven
 backend/target/
+Entrega/backend/target/
 
 # Variables de entorno locales (se conserva .env.example)
 .env
